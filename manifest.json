@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Clarity Tab",
+  "version": "1.0.0",
+  "description": "A bright, elegant productivity dashboard for your new tab",
+  "permissions": [
+    "storage",
+    "identity",
+    "alarms",
+    "notifications"
+  ],
+  "oauth2": {
+    "client_id": "542366028313-houjbt8io9gfbs035hrkhmbfq9g7i110.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/calendar.readonly"
+    ]
+  },
+  "host_permissions": [
+    "https://www.googleapis.com/*"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "128":  "icon128.png"
+    },
+    "default_title": "Clarity Tab"
+  }
+}
