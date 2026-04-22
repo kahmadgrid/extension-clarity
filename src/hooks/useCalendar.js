@@ -1,13 +1,14 @@
 import { useState, useCallback } from 'react';
 
 
-const SCOPES = 'https://www.googleapis.com/auth/calendar.readonly';
+const SCOPES = 'https://www.googleapis.com/auth/calendar https://www.googleapis.com/auth/contacts.readonly';
 
 export function useCalendar() {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [connected, setConnected] = useState(false);
+  const [token, setToken] = useState(null);
 
   const fetchEvents = useCallback(async (token) => {
     setLoading(true);
@@ -38,6 +39,7 @@ export function useCalendar() {
 
       setEvents(mapped);
       setConnected(true);
+      setToken(token);
     } catch (err) {
       setError(err.message);
       setEvents([]);
@@ -74,7 +76,7 @@ export function useCalendar() {
     });
   }, [fetchEvents]);
 
-  return { events, loading, error, connected, connect };
+  return { events, loading, error, connected, token, connect };
 }
 
 function getDemoEvents() {
