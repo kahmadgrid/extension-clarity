@@ -4,6 +4,7 @@ import SearchBar from './components/SearchBar';
 import Tasks from './components/Tasks';
 import CalendarEvents from './components/CalendarEvents';
 import Timeline from './components/Timeline';
+import Shortcuts from './components/Shortcuts';
 import { useStorage } from './hooks/useStorage';
 import { useCalendar } from './hooks/useCalendar';
 
@@ -27,21 +28,25 @@ export default function App() {
 
         <SearchBar />
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 animate-fade-in-up" style={{ animationDelay: '100ms' }}>
+        <div className="mb-6 animate-fade-in-up" style={{ animationDelay: '100ms' }}>
+          <Shortcuts />
+        </div>
+{/* 
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
           <StatCard label="Pending" value={pending} color="coral" />
           <StatCard label="Completed" value={completed} color="teal" />
           <StatCard label="Events Today" value={todayEvents} color="blue" />
           <StatCard label="High Priority" value={highPriority} color="gold" />
-        </div>
+        </div> */}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 flex-1 min-h-0">
-          <div className="lg:col-span-1 min-h-0 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
+          <div className="lg:col-span-1 min-h-0 animate-fade-in-up" style={{ animationDelay: '300ms' }}>
             <Tasks />
           </div>
-          <div className="lg:col-span-1 min-h-0 animate-fade-in-up" style={{ animationDelay: '300ms' }}>
+          <div className="lg:col-span-1 min-h-0 animate-fade-in-up" style={{ animationDelay: '400ms' }}>
             <Timeline tasks={tasks} events={calendar.events} />
           </div>
-          <div className="lg:col-span-1 min-h-0 animate-fade-in-up" style={{ animationDelay: '400ms' }}>
+          <div className="lg:col-span-1 min-h-0 animate-fade-in-up" style={{ animationDelay: '500ms' }}>
             <CalendarEvents />
           </div>
         </div>
